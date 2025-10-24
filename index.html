@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الموقع الرسمي | الفريق الوطني للمرأة العراقية</title>
+    <style>
+        /* ------------------------------------------- */
+        /* التنسيقات الأساسية والخطوط (RTL Base) */
+        /* ------------------------------------------- */
+        :root {
+            --primary-color: #004a99; /* أزرق داكن رسمي - لون المؤسسات */
+            --secondary-color: #f7b731; /* لون ذهبي/أصفر مميز - لون حيوي */
+            --accent-color: #007bff; /* أزرق فاتح للحركة */
+            --text-color: #333;
+            --light-bg: #f4f7f9;
+            --white: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', 'Tahoma', 'Noto Sans Arabic', sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: var(--white);
+            direction: rtl; 
+            text-align: right;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px 0;
+        }
+
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        h1, h2, h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        h2 {
+            font-size: 2.5em;
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 4px solid var(--secondary-color);
+            width: fit-content;
+            margin: 0 auto 50px;
+        }
+        h3 {
+            font-size: 1.8em;
+            padding-bottom: 10px;
+            border-right: 5px solid var(--secondary-color);
+            padding-right: 15px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+
+        p { margin-bottom: 15px; }
+
+        /* قائمة الأنشطة التفصيلية */
+        .activity-list {
+            list-style: none;
+            padding-right: 0;
+            margin-top: 15px;
+        }
+        .activity-list li {
+            background: var(--light-bg);
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            border-right: 4px solid var(--accent-color);
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        .activity-list li:hover {
+            background-color: #e3edf4;
+        }
+        /* ------------------------------------------- */
+        /* شريط التنقل (Header & Nav) */
+        /* ------------------------------------------- */
+        header {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--white);
+        }
+        /* تعديل حجم الشعار */
+        .logo img {
+            height: 55px; /* تم تكبير الحجم */
+            margin-left: 15px;
+            border-radius: 50%;
+            border: 3px solid var(--secondary-color);
+            transition: transform 0.3s;
+        }
+        .logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .logo span {
+            font-size: 1.8em; /* تم تكبير حجم الخط */
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 10px 15px;
+            transition: background-color 0.3s, color 0.3s;
+            border-radius: 5px;
+            display: block;
+        }
+
+        nav ul li a:hover {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+        }
+
+        /* ------------------------------------------- */
+        /* قسم البطل (Hero Section) */
+        /* ------------------------------------------- */
+        .hero {
+            background-color: #e0eaf4;
+            padding: 120px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.4em;
+            max-width: 900px;
+            margin: 0 auto 40px;
+            color: #555;
+        }
+
+        .leader-info {
+            background-color: var(--white);
+            border-top: 4px solid var(--secondary-color);
+            padding: 25px;
+            border-radius: 10px;
+            display: inline-block;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .leader-info p {
+            margin: 5px 0;
+            font-size: 1.1em;
+        }
+
+        /* ------------------------------------------- */
+        /* نبذة ورؤية ورسالة (About & Goals) */
+        /* ------------------------------------------- */
+        #about {
+            background-color: var(--light-bg);
+        }
+
+        .mission-vision-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
+            border-right: 6px solid var(--secondary-color);
+        }
+        .card h3 {
+            font-size: 1.6em;
+            border-right: none;
+            margin-bottom: 15px;
+            padding-right: 0;
+        }
+
+        /* ------------------------------------------- */
+        /* الأهداف الاستراتيجية */
+        /* ------------------------------------------- */
+        #goals-sec ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px 0;
+        }
+        #goals-sec ul li {
+            background-color: var(--light-bg);
+            padding: 20px;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 8px;
+            font-weight: 500;
+            transition: transform 0.3s;
+        }
+        #goals-sec ul li:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 74, 153, 0.1);
+        }
+
+        /* ------------------------------------------- */
+        /* أقسام مجالات العمل التفصيلية */
+        /* ------------------------------------------- */
+        .work-section {
+            padding: 60px 0;
+        }
+        .work-section:nth-child(even) {
+            background-color: var(--light-bg);
+        }
+
+        .sub-fields-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .sub-field-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            border-right: 5px solid var(--accent-color);
+        }
+
+        .sub-field-card h4 {
+            font-size: 1.3em;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        /* ------------------------------------------- */
+        /* قسم التواصل وحقوق النشر (Footer) */
+        /* ------------------------------------------- */
+        footer {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+            border-top: 8px solid var(--secondary-color);
+        }
+
+        footer a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        footer a:hover {
+            color: var(--white);
+        }
+
+        .contact-info {
+            margin-bottom: 20px;
+        }
+        .contact-info p {
+            margin: 5px 0;
+        }
+
+        /* حقوق المطور - التنسيق المحدث */
+        .developer-info {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            font-size: 0.85em;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .developer-info span.dev-name {
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin: 0 5px;
+        }
+        .developer-info a {
+            color: #fff; /* رابط أبيض ليكون أكثر رسمية */
+            text-decoration: underline;
+            font-weight: normal;
+        }
+        /* ------------------------------------------- */
+        /* الاستجابة والتكيف (Responsiveness) */
+        /* ------------------------------------------- */
+        @media (max-width: 768px) {
+            .hero { padding: 80px 0; }
+            .hero h1 { font-size: 2.5em; }
+            h2 { font-size: 2em; margin-bottom: 30px; }
+
+            header .container {
+                flex-direction: column;
+            }
+            .logo {
+                justify-content: center;
+                margin-bottom: 10px;
+            }
+            nav ul {
+                padding-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            nav ul li {
+                margin: 5px 5px;
+            }
+            nav ul li a {
+                padding: 5px 8px;
+            }
+
+            .mission-vision-grid, .sub-fields-grid, #goals-sec ul {
+                grid-template-columns: 1fr;
+            }
+            .sub-fields-grid {
+                gap: 20px;
+            }
+            .logo img { height: 45px; margin-left: 10px;}
+            .logo span { font-size: 1.5em; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. شريط التنقل (Header) -->
+    <header>
+        <div class="container">
+            <!-- تم إضافة الشعار وتكبيره -->
+            <div class="logo">
+                <img src="https://e.top4top.io/p_35848jcch0.jpg" alt="شعار الفريق الوطني للمرأة العراقية">
+                <span>الفريق الوطني للمرأة</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#about">عن الفريق</a></li>
+                    <li><a href="#work">مجالات العمل</a></li>
+                    <li><a href="#goals-sec">الأهداف</a></li>
+                    <li><a href="#contact">تواصل معنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. قسم البطل (Hero Section) -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>الفريق الوطني للمرأة العراقية: صوتكِ</h1>
+            <p>مبادرة وطنية لتمكين المرأة ودعمها في مختلف المجالات الاجتماعية، الاقتصادية، والسياسية، بتوجيه من المجلس الأعلى لشؤون المرأة.</p>
+            <div class="leader-info">
+                <p><strong>الجهة الداعمة:</strong> المجلس الأعلى لشؤون المرأة</p>
+                <p><strong>رئاسة مستشار رئيس مجلس الوزراء لشؤون المرأة:</strong> الدكتورة شهباء العزاوي</p>
+                <p><strong>منسقة محافظة كركوك:</strong> قرناز شناي</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. نبذة عن الفريق والرؤية والرسالة (About Section) -->
+    <section id="about">
+        <div class="container">
+            <h2>نبذة عن الفريق ورؤيتنا</h2>
+
+            <p>تشكّل الفريق الوطني للمرأة العراقية بموجب قرار المجلس الأعلى لشؤون المرأة، وهو مبادرة وطنية تضم نخبة من النساء المتميزات من مختلف محافظات العراق. الفريق يعمل بروح التطوع والمسؤولية من أجل دعم وتمكين المرأة وتعزيز مشاركتها الفاعلة في التنمية المستدامة.</p>
+
+            <div class="mission-vision-grid">
+                <div class="card">
+                    <h3>رؤيتنا</h3>
+                    <p>أن تكون المرأة العراقية متمكنة وواعية، تسهم بفاعلية في تطوير وطنها وخدمة مجتمعها بروح التعاون والعطاء.</p>
+                </div>
+                <div class="card">
+                    <h3>رسالتنا</h3>
+                    <p>دعم المرأة العراقية في مختلف مجالات الحياة وتعزيز دورها القيادي في نهضة العراق.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. قائمة مجالات العمل (Section Anchor) -->
+    <section id="work" class="work-section">
+        <div class="container">
+            <h2>مجالات عمل الفريق التفصيلية</h2>
+            <p style="text-align: center; font-size: 1.1em; color: var(--accent-color);">نعمل على تمكين النساء في مختلف المجالات المحددة لضمان مشاركة شاملة وفاعلة.</p>
+        </div>
+    </section>
+
+    <!-- 5. قسم الدعم النفسي والاجتماعي والأمني -->
+    <section class="work-section" id="social-support">
+        <div class="container">
+            <h3>الدعم النفسي والاجتماعي والأمني</h3>
+            <p>يهدف هذا المجال إلى توفير شبكة أمان وحماية للنساء المتأثرات بالنزاع والعنف، وتقديم الدعم الفوري والقانوني اللازم.</p>
+            
+            <div class="sub-fields-grid">
+                <div class="sub-field-card">
+                    <h4>الدعم النفسي والاجتماعي</h4>
+                    <ul class="activity-list">
+                        <li>جلسات دعم جماعية وفردية مع تنسيق للاتصال بالجهات المختصة.</li>
+                        <li>إحالة الحالات الطارئة إلى مستشفيات مختصة.</li>
+                        <li>تقديم الدعم القانوني للنساء المتضررات.</li>
+                    </ul>
+                </div>
+                <div class="sub-field-card">
+                    <h4>مواجهة التحديات الأمنية والاجتماعية</h4>
+                    <ul class="activity-list">
+                        <li>توفير الحماية الفعلية للنساء المعرضات للعنف، وتنسيق مع الأجهزة الأمنية (الدعم الأمني).</li>
+                        <li>تقديم استشارات قانونية مجانية للنساء في قضايا العنف، حقوق الملكية، وقضايا الأسرة.</li>
+                        <li>توثيق حالات العنف والانتهاكات ضد النساء (رصد الانتهاكات)، وإعداد تقارير لتقديمها إلى الجهات المعنية.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 50px;">التنسيق والمناصرة</h3>
+            <div class="sub-fields-grid">
+                <div class="sub-field-card">
+                    <h4>التنسيق والتوثيق</h4>
+                    <ul class="activity-list">
+                        <li>بناء شراكات مع الشرطة المجتمعية والمنظمات النسوية لدعم حقوق المرأة.</li>
+                        <li>توثيق حالات العنف ضد المرأة في مختلف المجالات وإعداد تقارير.</li>
+                        <li>تصميم حقيبة دعم تحتوي على معلومات قانونية مبسطة وأدوات لمساعدة النساء في التعامل مع الأزمات.</li>
+                    </ul>
+                </div>
+                <div class="sub-field-card">
+                    <h4>المناصرة وتغيير السياسات</h4>
+                    <ul class="activity-list">
+                        <li>العمل على تعزيز مشاركة النساء في المجتمع وتحقيق السياسات التي تدعم حقوقهن.</li>
+                        <li>إشراك النساء في جهود بناء السلم المجتمعي والحوار المحلي.</li>
+                        <li>تدريب النساء على مهارات الوساطة المجتمعية وحل النزاعات.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. قسم التمكين السياسي والمجتمعي -->
+    <section class="work-section" id="political-empowerment">
+        <div class="container">
+            <h3>تمكين المرأة في المجتمع والمشاركة السياسية</h3>
+            <p>لتعزيز دور المرأة القيادي، يركز الفريق على بناء القدرات السياسية والمدنية والتوعية المجتمعية.</p>
+            
+            <div class="sub-fields-grid">
+                <div class="sub-field-card">
+                    <h4>التوعية والمشاركة السياسية</h4>
+                    <ul class="activity-list">
+                        <li>تنفيذ برامج توعية تركز على أهمية مشاركة المرأة في السياسة والمجتمع.</li>
+                        <li>تنظيم ورش عمل ومحاضرات حول حقوق المرأة السياسية والمدنية.</li>
+                        <li>تدريب النساء على الترشح والتمثيل السياسي وصناعة القرار.</li>
+                        <li>تشجيع المشاركة الفاعلة للنساء في الحياة السياسية.</li>
+                    </ul>
+                </div>
+                <div class="sub-field-card">
+                    <h4>دعم المجتمع المدني والتوعية المجتمعية</h4>
+                    <ul class="activity-list">
+                        <li>بناء شراكات مع منظمات المجتمع المدني والهيئات الحكومية لدعم حقوق المرأة.</li>
+                        <li>تنظيم ورش عمل في المدارس والمجتمعات المحلية حول دور المرأة في بناء السلام.</li>
+                        <li>نشر ثقافة العدالة بين الجنسين وتعزيز التعايش السلمي.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. قسم التمكين التكنولوجي والاقتصادي -->
+    <section class="work-section" id="tech-economic-empowerment">
+        <div class="container">
+            <h3>التمكين الاقتصادي والتكنولوجي</h3>
+            <p>مواكبة للتطور، يدعم الفريق رائدات الأعمال ويعمل على سد الفجوة الرقمية لتمكين المرأة اقتصادياً وتكنولوجياً.</p>
+            
+            <div class="sub-fields-grid">
+                <div class="sub-field-card">
+                    <h4>تمكين رائدات الأعمال اقتصادياً</h4>
+                    <ul class="activity-list">
+                        <li>تنظيم ورش عمل لتعليم النساء مهارات إدارة الأعمال والتسويق.</li>
+                        <li>تقديم قروض صغيرة ومنح مالية لدعم المشاريع النسوية.</li>
+                        <li>توفير استشارات مالية لمساعدة النساء في إدارة مشاريعهن.</li>
+                        <li>تشجيع النساء على المشاركة في الاقتصاد من خلال دعم المشاريع التي تقودها النساء.</li>
+                    </ul>
+                </div>
+                <div class="sub-field-card">
+                    <h4>تمكين المرأة تكنولوجياً</h4>
+                    <ul class="activity-list">
+                        <li>توفير دورات تدريبية للنساء في مجال التكنولوجيا والمهارات الرقمية.</li>
+                        <li>دعم المبادرات التكنولوجية والمشاريع النسوية التكنولوجية.</li>
+                        <li>توفير الاستشارات التقنية للنساء العاملات في مشاريع تكنولوجية.</li>
+                        <li>إنشاء مراكز دعم تكنولوجي في المحافظات لتوفير الإنترنت بأسعار رمزية للنساء.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 8. قسم التعليم والرياضة والبيئة -->
+    <section class="work-section" id="edu-sport-environment">
+        <div class="container">
+            <h3>التعليم، الرياضة، وحماية البيئة</h3>
+            <p>مجالات حيوية لتعزيز الصحة الجسدية والعقلية والوعي البيئي لدى المرأة العراقية.</p>
+
+            <div class="sub-fields-grid">
+                <div class="sub-field-card">
+                    <h4>التعليم والتمكين الأكاديمي</h4>
+                    <ul class="activity-list">
+                        <li>برامج محو الأمية وتعليم الكبار للنساء في المناطق الريفية.</li>
+                        <li>منح دراسية للنساء المتفوقات.</li>
+                        <li>تعزيز بيئة تعليمية داعمة للمساواة بين الجنسين في المدارس والجامعات.</li>
+                        <li>التعاون مع المنظمات الدولية مثل اليونسكو لدعم تعليم المرأة.</li>
+                    </ul>
+                </div>
+
+                <div class="sub-field-card">
+                    <h4>الرياضة والشباب وحماية البيئة</h4>
+                    <ul class="activity-list">
+                        <li>دعم مشاركة المرأة في الأنشطة الرياضية وإنشاء أندية رياضية خاصة.</li>
+                        <li>دعم مشاركات النساء في الأنشطة الشبابية لتعزيز مشاركتهن في بناء المجتمع.</li>
+                        <li>تنظيم ورش عمل لتوعية النساء بتأثير التغير المناخي على حياتهن.</li>
+                        <li>تمكين المرأة في مجالات الطاقة المتجددة والممارسات المستدامة.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 9. الأهداف (Goals Section) -->
+    <section id="goals-sec">
+        <div class="container">
+            <h2>أهدافنا الاستراتيجية</h2>
+            <p style="text-align: center;">نعمل على تحقيق مجموعة من الأهداف الاستراتيجية لضمان نهضة شاملة للمرأة العراقية:</p>
+            <ul>
+                <li>دعم المرأة العراقية في مختلف المجالات.</li>
+                <li>تعزيز مشاركتها الفاعلة في التنمية الوطنية.</li>
+                <li>تعزيز مشاركة النساء في صنع القرار والتمثيل في مواقع القيادة.</li>
+                <li>نشر الوعي بحقوق المرأة وتشجيع العمل التطوعي والمجتمعي.</li>
+                <li>تطوير قدرات النساء من خلال التعليم والتدريب وريادة الأعمال.</li>
+                <li>تعزيز الشراكة مع المنظمات الحكومية والمؤسسات المحلية والدولية.</li>
+                <li>توفير بيئة آمنة لدعم حماية المرأة من العنف وضمان العدالة الاجتماعية.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 10. التواصل وحقوق النشر (Footer) -->
+    <footer id="contact">
+        <div class="container">
+            <h2>للتواصل معنا</h2>
+            <div class="contact-info">
+                <p>للإستفسارات والتعاون يرجى التواصل عبر:</p>
+                <p><strong>البريد الإلكتروني الرسمي:</strong> <a href="mailto:Womens.team@pmo.gov.iq">Womens.team@pmo.gov.iq</a></p>
+            </div>
+            
+            <p style="margin-top: 20px; font-size: 0.9em;">&copy; 2025 الفريق الوطني للمرأة العراقية. جميع الحقوق محفوظة.</p>
+
+            <!-- حقوق المطور - التنسيق الرسمي المحدث -->
+            <div class="developer-info">
+                <p>
+                    تصميم وتطوير بواسطة: 
+                    <span class="dev-name">علي الجبوري</span> 
+                    | للاستفسارات التقنية: <a href="https://wa.me/9647828307442" target="_blank">تواصل عبر واتساب</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
